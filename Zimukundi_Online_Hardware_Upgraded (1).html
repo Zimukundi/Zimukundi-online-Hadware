@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zimukundi Online Hardware | Direct-to-Site Procurement</title>
+    <meta name="description" content="Plumbing and construction materials sourced and delivered directly to your site. Zimukundi Online Hardware, Zimbabwe.">
+    <!-- Supabase client for shared catalog, secure owner access and saved orders -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp hardware/construction icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#152033',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        },
+                        amber: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <meta name="description" content="Zimukundi Online Hardware — source plumbing and construction materials with convenient site delivery and WhatsApp quotes in Zimbabwe.">
+    <meta name="theme-color" content="#14231f">
+    <style>
+      :root{--zk-ink:#14231f;--zk-deep:#0c1714;--zk-gold:#c69a52;--zk-gold-light:#e2c58e;--zk-paper:#f7f6f2;--zk-line:#e7e5df}
+      html{scroll-behavior:smooth;scroll-padding-top:100px}
+      body{background:var(--zk-paper)!important;color:#1d2925;letter-spacing:-.012em}
+      ::selection{background:var(--zk-gold);color:#13201b}
+      .hero-pattern{background-color:var(--zk-ink)!important;background-image:radial-gradient(ellipse at 82% 22%,rgba(198,154,82,.22),transparent 38%),linear-gradient(135deg,rgba(255,255,255,.025) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.025) 50%,rgba(255,255,255,.025) 75%,transparent 75%,transparent)!important;background-size:auto,34px 34px!important;position:relative;overflow:hidden}
+      .hero-pattern:after{content:"";position:absolute;right:-8%;bottom:-42%;width:460px;height:460px;border:1px solid rgba(226,197,142,.15);border-radius:50%;box-shadow:0 0 0 42px rgba(226,197,142,.035),0 0 0 84px rgba(226,197,142,.025);pointer-events:none}
+      header{background:rgba(12,23,20,.96)!important;backdrop-filter:blur(18px);border-bottom-color:rgba(255,255,255,.09)!important}
+      .hero-pattern h2{font-size:clamp(2.25rem,5vw,4.4rem)!important;line-height:1.06!important;letter-spacing:-.055em!important;max-width:800px}
+      .hero-pattern h2 span{color:var(--zk-gold-light)!important}
+      .hero-pattern .bg-amber-500{background:var(--zk-gold)!important}
+      .hero-pattern a.bg-amber-500,.hero-pattern a.bg-amber-500:hover{background:var(--zk-gold)!important;color:#14231f!important}
+      .hero-pattern .bg-slate-800\/80{background:rgba(255,255,255,.055)!important;border-color:rgba(255,255,255,.13)!important;box-shadow:0 24px 70px rgba(0,0,0,.2)!important}
+      #catalog-section{padding-top:2.25rem}
+      #catalog-section>div:first-child{background:#fff;border:1px solid var(--zk-line);border-radius:18px;box-shadow:0 8px 32px rgba(26,36,31,.035)}
+      #product-grid>div{border:1px solid #e9e7e1!important;border-radius:18px!important;box-shadow:0 3px 14px rgba(24,35,30,.035)!important;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important}
+      #product-grid>div:hover{transform:translateY(-4px);border-color:#d6c6a7!important;box-shadow:0 18px 36px rgba(24,35,30,.09)!important}
+      #product-grid>div>div:first-child{background-image:linear-gradient(135deg,rgba(255,255,255,.65),rgba(255,255,255,0))!important}
+      #product-grid h4{letter-spacing:-.025em}
+      #product-grid .text-xl{font-size:1.35rem}
+      #category-tabs button{border-radius:999px!important;padding:.65rem 1rem!important;border:1px solid transparent}
+      #category-tabs button.bg-slate-900{background:var(--zk-ink)!important;color:#fff!important}
+      #category-tabs button:not(.bg-slate-900){background:#f3f2ed!important;color:#59645e!important}
+      input,select,textarea{border-radius:11px!important}
+      button,a{ -webkit-tap-highlight-color:transparent }
+      button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(198,154,82,.55)!important;outline-offset:2px}
+      #cart-drawer{box-shadow:-24px 0 80px rgba(10,20,16,.2)}
+      #view-admin .bg-white{box-shadow:0 5px 24px rgba(24,35,30,.035)}
+      footer{background:var(--zk-deep)!important}
+      @media(max-width:640px){.hero-pattern h2{font-size:2.35rem!important}.hero-pattern:after{width:260px;height:260px;right:-35%;bottom:-18%}#catalog-section{padding-top:1.25rem}#product-grid{gap:12px!important}}
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    </style>
+
+    <style>
+        /* Custom scrollbar for smooth aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Subtle industrial grid background pattern for hero */
+        .hero-pattern {
+            background-color: #0f172a;
+            background-image: radial-gradient(rgba(245, 158, 11, 0.14) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-amber-500 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Utility Bar -->
+    <div class="bg-slate-950 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5 text-amber-400 font-medium">
+                    <i class="fa-solid fa-truck-fast"></i> On-Demand Dropshipping &amp; Site Delivery
+                </span>
+                <span class="hidden sm:inline text-slate-500">|</span>
+                <span class="hidden sm:flex items-center gap-1.5">
+                    <i class="fa-solid fa-location-dot text-slate-400"></i> Mutare, Manicaland &amp; Nationwide, Zimbabwe
+                </span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:+263776555375" class="hover:text-white transition flex items-center gap-1.5 font-medium">
+                    <i class="fa-solid fa-phone text-amber-500"></i> Freddie Chikwanha: 0776 555 375
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('storefront')">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-md shadow-amber-500/20 shrink-0">
+                    <i class="fa-solid fa-helmet-safety text-slate-950 text-xl sm:text-2xl"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-extrabold text-base sm:text-xl tracking-tight leading-none text-white">
+                            ZIMUKUNDI <span class="text-amber-500">HARDWARE</span>
+                        </h1>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5 tracking-wide">
+                        Zimukundi Construction Projects PBC
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Mode Switcher: Storefront vs Owner Admin -->
+                <div class="bg-slate-800 p-1 rounded-xl flex items-center border border-slate-700">
+                    <button id="btn-view-store" onclick="switchView('storefront')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-amber-500 text-slate-950 shadow">
+                        <i class="fa-solid fa-store"></i>
+                        <span>Storefront</span>
+                    </button>
+                    <button id="btn-view-admin" onclick="switchView('admin')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span class="hidden xs:inline">Manage</span>
+                        <span class="xs:hidden">Admin</span>
+                    </button>
+                </div>
+
+                <!-- Quote / Cart Trigger Button (Visible in Storefront) -->
+                <button id="cart-header-btn" onclick="toggleCartDrawer(true)" class="relative bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white p-2.5 sm:px-4 sm:py-2.5 rounded-xl font-semibold text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-cart-shopping text-amber-400"></i>
+                    <span class="hidden md:inline">Order List</span>
+                    <span id="cart-badge" class="bg-amber-500 text-slate-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: CUSTOMER STOREFRONT                                           -->
+    <!-- ===================================================================== -->
+    <main id="view-storefront" class="block">
+        <!-- Hero Section -->
+        <section class="hero-pattern text-white border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            Direct Sourcing &amp; On-Demand Hardware Supply
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                            Quality Plumbing &amp; Construction Materials, <span class="text-amber-500">Delivered On Request.</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                            Operated by <strong class="text-white">Zimukundi Construction Projects PBC</strong>. We source fresh stock directly upon your order—with transparent quote requests and delivery coordination straight to your building site.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="#catalog-section" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/20 flex items-center gap-2">
+                                <i class="fa-solid fa-boxes-stacked"></i> Browse Materials
+                            </a>
+                            <a href="https://wa.me/263776555375?text=Hello%20Freddie%20(Zimukundi%20Online%20Hardware),%20I%20would%20like%20to%20request%20a%20quote%20for%20construction/plumbing%20materials." target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition shadow-lg shadow-emerald-600/20 flex items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i> Chat with Freddie (0776 555 375)
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- How Dropshipping Works / Trust Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-slate-800/80 backdrop-blur border border-slate-700 rounded-2xl p-6 shadow-xl">
+                            <h3 class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-bolt"></i> How Our On-Demand Supply Works
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-8 h-8 rounded-lg bg-slate-700 text-amber-400 font-bold text-sm flex items-center justify-center shrink-0">1</div>
+                                    <div>
+                                        <h4 class="font-semibold text-white text-sm">Select Your Materials</h4>
+                                        <p class="text-xs text-slate-400 mt-0.5">Browse plumbing pipes, cement, roofing, and hardware with indicative USD prices. Please confirm current pricing.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-8 h-8 rounded-lg bg-slate-700 text-amber-400 font-bold text-sm flex items-center justify-center shrink-0">2</div>
+                                    <div>
+                                        <h4 class="font-semibold text-white text-sm">Send Order via WhatsApp</h4>
+                                        <p class="text-xs text-slate-400 mt-0.5">Submit your itemized list directly to Freddie Chikwanha in one tap.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-8 h-8 rounded-lg bg-slate-700 text-amber-400 font-bold text-sm flex items-center justify-center shrink-0">3</div>
+                                    <div>
+                                        <h4 class="font-semibold text-white text-sm">Direct Procurement &amp; Dispatch</h4>
+                                        <p class="text-xs text-slate-400 mt-0.5">We procure your stock immediately upon confirmation and deliver to your site.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Filter & Search Bar -->
+        <section id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <!-- Category Pills -->
+                    <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+                        <!-- Dynamically rendered categories -->
+                    </div>
+
+                    <!-- Search Box -->
+                    <div class="relative w-full md:w-80 shrink-0">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="store-search" oninput="renderStorefront()" placeholder="Search pipes, cement, valves..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Header -->
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h3 id="active-category-title" class="text-xl font-bold text-slate-900">All Materials</h3>
+                    <p id="product-count-label" class="text-xs text-slate-500 mt-0.5">Showing available plumbing &amp; construction items</p>
+                </div>
+                <div class="text-xs font-medium text-slate-500 bg-slate-200/70 px-3 py-1.5 rounded-lg">
+                    Indicative prices in <strong class="text-slate-800">USD ($)</strong>
+                </div>
+            </div>
+
+            <div class="mb-5 flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl border border-amber-200/80 bg-[#fffaf0] px-4 py-3.5 text-sm text-[#6d5834]">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f4e6c8] text-[#87652e]"><i class="fa-solid fa-circle-info"></i></span>
+                <p><strong>Price &amp; availability notice:</strong> Catalog prices are indicative and may change. Confirm stock, final price and delivery cost with us before payment.</p>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Dynamically rendered product cards -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="store-empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+                <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-800">No matching products found</h4>
+                <p class="text-sm text-slate-500 max-w-md mx-auto mt-1">
+                    Can't find a specific plumbing fitting or building material? Since we operate on-demand, we can source almost anything for you!
+                </p>
+                <a href="https://wa.me/263776555375?text=Hello%20Freddie,%20I%20am%20looking%20for%20a%20specific%20item%20not%20listed%20on%20Zimukundi%20Online%20Hardware:" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">
+                    <i class="fa-brands fa-whatsapp"></i> Request Custom Sourcing on WhatsApp
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: OWNER ADMIN & MONITORING DASHBOARD ("MONSTER IT")             -->
+    <!-- ===================================================================== -->
+    <section id="view-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex justify-end mb-4"><button onclick="logoutOwner()" class="text-xs font-bold text-slate-600 hover:text-red-600 border border-slate-200 rounded-lg px-3 py-2">Sign out</button></div>
+        <!-- Admin Header Banner -->
+        <div class="bg-slate-900 text-white rounded-2xl p-6 mb-8 border border-slate-800 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-1">
+                    <i class="fa-solid fa-gauge-high"></i> Owner Control Center
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">Manage &amp; Monitor Inventory</h2>
+                <p class="text-slate-400 text-sm mt-1">
+                    Welcome, <strong class="text-white">Freddie Chikwanha</strong>. Add new dropship items, update USD prices, toggle availability, or remove products instantly.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <button onclick="openProductModal()" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/20 flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> Add New Product
+                </button>
+                <button onclick="switchView('storefront')" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition flex items-center gap-2">
+                    <i class="fa-solid fa-eye"></i> Preview Store
+                </button>
+            </div>
+        </div>
+
+        <div class="mb-6 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
+            <strong><i class="fa-solid fa-circle-info mr-1"></i> Owner note:</strong> Once the Supabase URL and public key are configured, products, price changes and customer order requests are shared online. Until connected, changes remain in this browser only. Always confirm supplier price, availability and delivery before accepting payment.
+        </div>
+
+        <!-- Monitoring Metrics Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between text-slate-400 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider">Listed Products</span>
+                    <i class="fa-solid fa-boxes-stacked text-amber-500"></i>
+                </div>
+                <div id="stat-total-products" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
+                <div class="text-xs text-emerald-600 font-medium mt-1">Active on storefront</div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between text-slate-400 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider">Plumbing Items</span>
+                    <i class="fa-solid fa-faucet-drip text-blue-500"></i>
+                </div>
+                <div id="stat-plumbing-count" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
+                <div class="text-xs text-slate-500 font-medium mt-1">Pipes, valves &amp; tanks</div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between text-slate-400 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider">Construction</span>
+                    <i class="fa-solid fa-trowel-bricks text-orange-500"></i>
+                </div>
+                <div id="stat-construction-count" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
+                <div class="text-xs text-slate-500 font-medium mt-1">Cement, roofing &amp; steel</div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between text-slate-400 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider">Avg. Unit Price</span>
+                    <i class="fa-solid fa-dollar-sign text-emerald-500"></i>
+                </div>
+                <div id="stat-avg-price" class="text-2xl sm:text-3xl font-extrabold text-slate-900">$0.00</div>
+                <div class="text-xs text-slate-500 font-medium mt-1">Catalog average (USD)</div>
+            </div>
+        </div>
+
+        <!-- Product Management Table Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h3 class="font-bold text-lg text-slate-900">Catalog Price &amp; Stock Control</h3>
+                    <p class="text-xs text-slate-500">Edit prices inline and click Save. Use the pencil to change product details, image and featured status; click a status badge to cycle availability.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="admin-search" oninput="renderAdminTable()" placeholder="Filter catalog..." class="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <button onclick="confirmResetCatalog()" title="Reset to Default Catalog" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-semibold transition">
+                        <i class="fa-solid fa-rotate-left"></i> Reset Defaults
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                            <th class="py-3.5 px-5">Product &amp; Spec</th>
+                            <th class="py-3.5 px-4">Category</th>
+                            <th class="py-3.5 px-4">Quick Price (USD)</th>
+                            <th class="py-3.5 px-4">Availability</th>
+                            <th class="py-3.5 px-5 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-table-body" class="divide-y divide-slate-100 text-sm">
+                        <!-- Dynamically rendered rows -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mt-8">
+            <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div><h3 class="font-bold text-lg text-slate-900">Customer Orders &amp; Quote Requests</h3><p class="text-xs text-slate-500">Review requests saved to your online database and update their progress.</p></div>
+                <button onclick="loadAdminOrders()" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800"><i class="fa-solid fa-rotate mr-1"></i> Refresh Orders</button>
+            </div>
+            <div id="admin-orders-list" class="p-5 text-sm text-slate-500">Sign in and tap “Refresh Orders” to load customer requests.</div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE-OUT ORDER / QUOTE DRAWER (WHATSAPP DROPSHIP CHECKOUT)           -->
+    <!-- ===================================================================== -->
+    <div id="cart-overlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-5 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-clipboard-list text-amber-400 text-xl"></i>
+                <div>
+                    <h3 class="font-bold text-base">Your Order / Quote List</h3>
+                    <p class="text-xs text-slate-400">Direct WhatsApp order to Zimukundi Hardware</p>
+                </div>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items Area -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+            <!-- Dynamically populated cart items -->
+        </div>
+
+        <!-- Customer Delivery Details & Checkout Footer -->
+        <div id="cart-footer" class="p-5 bg-slate-50 border-t border-slate-200 space-y-3">
+            <div class="flex items-center justify-between text-base font-extrabold text-slate-900 pb-2 border-b border-slate-200">
+                <span>Estimated Total (USD)</span>
+                <span id="cart-total-amount" class="text-xl text-amber-600">$0.00</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Your Name *</label>
+                    <input type="text" id="cust-name" placeholder="e.g. Tendai Moyo" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Site / Delivery Area *</label>
+                    <input type="text" id="cust-location" placeholder="e.g. Hobhouse, Mutare" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Notes / Delivery Timing (Optional)</label>
+                <input type="text" id="cust-notes" placeholder="e.g. Need delivery tomorrow morning" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+            </div>
+
+            <div class="pt-1 flex flex-col gap-2">
+                <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Send Order to Freddie (0776 555 375)
+                </button>
+                <div class="flex items-center gap-2">
+                    <button onclick="copyOrderToClipboard()" class="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-xs transition flex items-center justify-center gap-1.5">
+                        <i class="fa-regular fa-copy"></i> Copy Order Text
+                    </button>
+                    <button onclick="clearCart()" class="py-2 px-3 rounded-xl bg-white hover:bg-red-50 border border-slate-200 text-red-600 font-semibold text-xs transition">
+                        Clear List
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: ADD / EDIT PRODUCT (FOR FREDDIE'S ADMIN PANEL)                 -->
+    <!-- ===================================================================== -->
+    <div id="product-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+            <div class="p-5 bg-slate-900 text-white flex items-center justify-between">
+                <h3 id="modal-title" class="font-bold text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-box-open text-amber-400"></i> Add New Product
+                </h3>
+                <button onclick="closeProductModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="product-form" onsubmit="saveProductForm(event)" class="p-5 space-y-4">
+                <input type="hidden" id="edit-product-id">
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Product Name *</label>
+                    <input type="text" id="prod-name" required placeholder="e.g. PVC Pressure Pipe Class 10" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Category *</label>
+                        <select id="prod-category" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option value="Plumbing">Plumbing</option>
+                            <option value="Cement & Aggregates">Cement &amp; Aggregates</option>
+                            <option value="Roofing & Timber">Roofing &amp; Timber</option>
+                            <option value="Steel & Reinforcement">Steel &amp; Reinforcement</option>
+                            <option value="Paint & Finishes">Paint &amp; Finishes</option>
+                            <option value="Tools & Electrical">Tools &amp; Electrical</option>
+                            <option value="Water & Irrigation">Water &amp; Irrigation</option>
+                            <option value="Doors & Windows">Doors &amp; Windows</option>
+                            <option value="General Hardware">General Hardware</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Unit / Size Spec *</label>
+                        <input type="text" id="prod-unit" required placeholder="e.g. 20mm x 6m Length" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Price in USD ($) *</label>
+                        <input type="number" id="prod-price" step="0.01" min="0.10" required placeholder="e.g. 8.50" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Availability Status *</label>
+                        <select id="prod-status" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option value="Available on Request">Available on Request (Dropship)</option>
+                            <option value="Ready for Dispatch">Ready for Dispatch</option>
+                            <option value="Out of Stock">Out of Stock</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Short Description</label>
+                    <textarea id="prod-desc" rows="2" placeholder="Key specs, brand (e.g. PPC, Marley, Prodorite), or application..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Product Image URL (optional)</label>
+                    <input type="url" id="prod-image-url" placeholder="https://... product image link" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <p class="text-xs text-slate-400 mt-1">Use a direct image link (https://). You can add or change the picture later.</p>
+                </div>
+                <label class="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                    <input type="checkbox" id="prod-featured" class="rounded border-slate-300 text-blue-700 focus:ring-blue-600">
+                    Feature this product on the storefront
+                </label>
+
+                <div class="pt-2 flex items-center justify-end gap-3 border-t border-slate-100">
+                    <button type="button" onclick="closeProductModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm hover:bg-slate-50 transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-md transition">
+                        Save Product
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal (Replaces browser confirm/alert) -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center">
+            <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h4 id="confirm-title" class="font-bold text-lg text-slate-900">Are you sure?</h4>
+            <p id="confirm-message" class="text-sm text-slate-500 mt-1">This action cannot be undone.</p>
+            <div class="flex items-center gap-3 mt-6">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">Cancel</button>
+                <button id="confirm-yes-btn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center gap-2.5 text-white font-extrabold text-lg mb-2">
+                        <i class="fa-solid fa-helmet-safety text-amber-500"></i>
+                        <span>ZIMUKUNDI ONLINE HARDWARE</span>
+                    </div>
+                    <p class="text-xs leading-relaxed text-slate-400">
+                        A trading division of <strong class="text-slate-200">Zimukundi Construction Projects PBC</strong>. Supplying contractors, plumbers, and homeowners with reliable building and plumbing materials on-demand.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Direct Contact</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-user-tie text-amber-500 w-4"></i>
+                            <span>Representative: <strong class="text-slate-200">Freddie Chikwanha</strong></span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 w-4"></i>
+                            <a href="https://wa.me/263776555375" target="_blank" rel="noopener" class="hover:text-white transition">WhatsApp / Call: 0776 555 375</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-amber-500 w-4"></i>
+                            <span>Mutare, Manicaland &amp; Nationwide, Zimbabwe</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Product Lines</h4>
+                    <div class="flex flex-wrap gap-1.5 text-xs">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">PVC &amp; HDPE Pipes</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Brass Valves &amp; Taps</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Water Tanks</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Cement &amp; Aggregates</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">IBR Roofing</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Brickforce &amp; Rebar</span>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <p>&copy; <span id="current-year"></span> Zimukundi Construction Projects PBC. All rights reserved.</p>
+                <p>Dropshipping &amp; On-Demand Hardware Procurement Platform</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="owner-login-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-sm items-center justify-center p-4">
+        <form onsubmit="loginOwner(event)" class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 space-y-4" aria-labelledby="owner-login-title">
+            <div><p class="text-xs font-bold uppercase tracking-widest text-amber-700">Restricted access</p><h2 id="owner-login-title" class="text-xl font-extrabold text-slate-900 mt-1">Store owner sign in</h2><p class="text-sm text-slate-500 mt-1">Use the owner account created in Supabase Authentication.</p></div>
+            <label class="block text-sm font-semibold text-slate-700">Email<input id="owner-email" type="email" autocomplete="username" required class="mt-1 w-full border border-slate-200 rounded-xl px-3 py-2.5" /></label>
+            <label class="block text-sm font-semibold text-slate-700">Password<input id="owner-password" type="password" autocomplete="current-password" required class="mt-1 w-full border border-slate-200 rounded-xl px-3 py-2.5" /></label>
+            <div class="flex gap-3"><button type="button" onclick="closeOwnerLogin()" class="flex-1 border border-slate-200 rounded-xl py-2.5 font-semibold text-sm">Cancel</button><button type="submit" class="flex-1 bg-slate-900 text-white rounded-xl py-2.5 font-semibold text-sm">Sign in</button></div>
+        </form>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        // --- BACKEND CONFIGURATION ---
+        // Fill these with your Supabase project's Project URL and anon/public key.
+        // Never put a service_role key or payment secret in this browser file.
+        const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
+        const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_PUBLIC_KEY';
+        const supabaseReady = !!(window.supabase && SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_') && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('YOUR_'));
+        const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+        let ownerSession = null;
+        let isOwnerAdmin = false;
+
+        // --- 1. INITIAL DEFAULT CATALOG (Zimbabwe Plumbing & Construction) ---
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'prod-1',
+                name: 'PVC Pressure Pipe (Class 10)',
+                category: 'Plumbing',
+                unit: '20mm x 6m Length',
+                price: 4.50,
+                status: 'Available on Request',
+                desc: 'Heavy-duty SABS approved uPVC cold water supply pipe for residential and commercial plumbing.'
+            },
+            {
+                id: 'prod-2',
+                name: 'PVC Sewer & Waste Pipe',
+                category: 'Plumbing',
+                unit: '110mm x 6m Length',
+                price: 16.00,
+                status: 'Available on Request',
+                desc: 'Underground drainage and soil waste pipe, smooth bore, high impact resistance.'
+            },
+            {
+                id: 'prod-3',
+                name: 'Brass Heavy Duty Gate Valve',
+                category: 'Plumbing',
+                unit: '1/2 Inch (15mm)',
+                price: 5.50,
+                status: 'Ready for Dispatch',
+                desc: 'Corrosion-resistant solid brass isolation valve for main water lines and geyser installations.'
+            },
+            {
+                id: 'prod-4',
+                name: 'Roto / JoJo Vertical Water Tank',
+                category: 'Plumbing',
+                unit: '1000 Litres (UV Stabilized)',
+                price: 135.00,
+                status: 'Available on Request',
+                desc: 'Food-grade polyethylene water storage tank with lid and pre-molded outlet fittings.'
+            },
+            {
+                id: 'prod-5',
+                name: 'PPC Surebuild 42.5N Cement',
+                category: 'Cement & Aggregates',
+                unit: '50kg Bag',
+                price: 11.50,
+                status: 'Available on Request',
+                desc: 'High early strength structural cement ideal for concrete slabs, foundations, brickwork, and plastering.'
+            },
+            {
+                id: 'prod-6',
+                name: 'Washed River Sand (Plaster/Concrete)',
+                category: 'Cement & Aggregates',
+                unit: 'Per Cubic Metre (m³)',
+                price: 28.00,
+                status: 'Available on Request',
+                desc: 'Clean, graded river sand delivered directly by tipper truck to your construction site.'
+            },
+            {
+                id: 'prod-7',
+                name: 'IBR Chromadek Roofing Sheet',
+                category: 'Roofing & Timber',
+                unit: '0.4mm x 3.6m (Charcoal/Green)',
+                price: 18.50,
+                status: 'Available on Request',
+                desc: 'Pre-painted corrugated IBR profile steel roof sheeting with superior weather protection.'
+            },
+            {
+                id: 'prod-8',
+                name: 'Treated Structural Pine Rafter',
+                category: 'Roofing & Timber',
+                unit: '38mm x 114mm x 6.0m',
+                price: 12.00,
+                status: 'Available on Request',
+                desc: 'CCA treated kiln-dried structural timber for roof trusses and general framing.'
+            },
+            {
+                id: 'prod-9',
+                name: 'Galvanized Brickforce Wire Roll',
+                category: 'Steel & Reinforcement',
+                unit: '150mm x 15m Roll (2.8mm)',
+                price: 4.00,
+                status: 'Ready for Dispatch',
+                desc: 'Reinforcing mesh for 9-inch and 4.5-inch brick walls to prevent structural cracking.'
+            },
+            {
+                id: 'prod-10',
+                name: 'High-Tensile Deformed Rebar (Y12)',
+                category: 'Steel & Reinforcement',
+                unit: '12mm x 6m Bar',
+                price: 6.80,
+                status: 'Available on Request',
+                desc: 'Ribbed steel reinforcement bar for ring beams, columns, and reinforced concrete footings.'
+            },
+            {
+                id: 'prod-11',
+                name: 'Acrylic PVA Exterior & Interior Paint',
+                category: 'Paint & Finishes',
+                unit: '20 Litre Drum (White/Cream)',
+                price: 34.00,
+                status: 'Available on Request',
+                desc: 'Durable matte finish emulsion paint with strong UV resistance and high coverage.'
+            },
+            {
+                id: 'prod-12',
+                name: 'Heavy Duty Steel Wheelbarrow',
+                category: 'Tools & Electrical',
+                unit: '65L Concrete Pan (Solid Wheel)',
+                price: 48.00,
+                status: 'Available on Request',
+                desc: 'Reinforced steel tray and tubular frame built for rugged site concrete and aggregate hauling.'
+            }
+        ];
+
+        const STORAGE_KEY = 'zimukundi_hardware_products_v1';
+        const CART_STORAGE_KEY = 'zimukundi_hardware_cart_v1';
+
+        // State
+        let products = [];
+        let cart = [];
+        let activeCategory = 'All';
+        let currentView = 'storefront';
+
+        // --- 2. INITIALIZATION & STORAGE ---
+        async function initApp() {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+            if (savedCart) { try { cart = JSON.parse(savedCart); } catch(e) { cart = []; } }
+            if (supabaseReady) {
+                try {
+                    const { data, error } = await db.from('products').select('*').eq('active', true).order('created_at');
+                    if (error) throw error;
+                    products = (data || []).map(row => ({id:row.id,name:row.name,category:row.category,unit:row.unit,price:Number(row.price),status:row.status,desc:row.description || '',imageUrl:row.image_url || '',featured:!!row.featured}));
+                    if (!products.length) products = DEFAULT_PRODUCTS.map(item => ({...item}));
+                } catch (error) {
+                    console.error('Supabase catalog error:', error);
+                    products = DEFAULT_PRODUCTS.map(item => ({...item}));
+                    showToast('Online catalog could not load. Showing sample catalog.', 'error');
+                }
+            } else {
+                const savedProducts = localStorage.getItem(STORAGE_KEY);
+                if (savedProducts) { try { products = JSON.parse(savedProducts); } catch(e) { products = DEFAULT_PRODUCTS.map(item => ({...item})); } }
+                else { products = DEFAULT_PRODUCTS.map(item => ({...item})); saveProductsToStorage(); }
+            }
+            renderCategoryTabs(); renderStorefront(); renderAdminTable(); updateCartUI();
+            if (supabaseReady) document.getElementById('backend-status').textContent = 'Connected catalog and order requests enabled. Payment is arranged after confirmation.';
+            else showToast('Backend setup required: add Supabase URL and public key.', 'error');
+        }
+
+        async function saveProductsToStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+            if (!supabaseReady) return;
+            if (!isOwnerAdmin) { showToast('Sign in as the store owner to publish catalog changes.', 'error'); return; }
+            const rows = products.map(p => ({id:p.id,name:p.name,category:p.category,unit:p.unit,price:Number(p.price),status:p.status,description:p.desc || '',image_url:p.imageUrl || null,featured:!!p.featured,active:true}));
+            const { error } = await db.from('products').upsert(rows, {onConflict:'id'});
+            if (error) { console.error(error); showToast('Could not save shared catalog: '+error.message,'error'); return; }
+            // Keep deletions and catalog resets consistent across all visitors.
+            const { data: existingRows, error: listError } = await db.from('products').select('id');
+            if (!listError) {
+                const keep = new Set(products.map(p => String(p.id)));
+                const removed = (existingRows || []).map(row => row.id).filter(id => !keep.has(String(id)));
+                if (removed.length) {
+                    const { error: deleteError } = await db.from('products').delete().in('id', removed);
+                    if (deleteError) { console.error(deleteError); showToast('Some removed items remain in the shared catalog.','error'); }
+                }
+            }
+        }
+
+        function saveCartToStorage() {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        }
+
+        // --- 3. CATEGORY VISUAL HELPER (SVG/Icon Badges) ---
+        function getCategoryVisual(category) {
+            switch (category) {
+                case 'Plumbing':
+                    return {
+                        icon: 'fa-faucet-drip',
+                        bg: 'from-sky-500/15 to-blue-600/15',
+                        text: 'text-blue-600',
+                        badge: 'bg-blue-50 text-blue-700 border-blue-200'
+                    };
+                case 'Cement & Aggregates':
+                    return {
+                        icon: 'fa-mound',
+                        bg: 'from-stone-500/15 to-slate-600/15',
+                        text: 'text-slate-700',
+                        badge: 'bg-stone-100 text-stone-700 border-stone-200'
+                    };
+                case 'Roofing & Timber':
+                    return {
+                        icon: 'fa-house-chimney',
+                        bg: 'from-amber-500/15 to-orange-600/15',
+                        text: 'text-amber-600',
+                        badge: 'bg-amber-50 text-amber-700 border-amber-200'
+                    };
+                case 'Steel & Reinforcement':
+                    return {
+                        icon: 'fa-bars-staggered',
+                        bg: 'from-zinc-500/15 to-neutral-700/15',
+                        text: 'text-zinc-700',
+                        badge: 'bg-zinc-100 text-zinc-700 border-zinc-200'
+                    };
+                case 'Paint & Finishes':
+                    return {
+                        icon: 'fa-paint-roller',
+                        bg: 'from-purple-500/15 to-indigo-600/15',
+                        text: 'text-purple-600',
+                        badge: 'bg-purple-50 text-purple-700 border-purple-200'
+                    };
+                default:
+                    return {
+                        icon: 'fa-screwdriver-wrench',
+                        bg: 'from-emerald-500/15 to-teal-600/15',
+                        text: 'text-emerald-600',
+                        badge: 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    };
+            }
+        }
+
+        function getStatusBadge(status) {
+            if (status === 'Ready for Dispatch') {
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Ready for Dispatch
+                </span>`;
+            } else if (status === 'Out of Stock') {
+                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-50 text-red-700 border border-red-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Out of Stock
+                </span>`;
+            }
+            return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Available on Order
+            </span>`;
+        }
+
+        // --- 4. VIEW SWITCHING (STOREFRONT VS ADMIN) ---
+        function closeOwnerLogin() {
+            const modal=document.getElementById('owner-login-modal');
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+        }
+
+        async function loginOwner(event) {
+            event.preventDefault();
+            const email=document.getElementById('owner-email').value.trim();
+            const password=document.getElementById('owner-password').value;
+            const {data,error}=await db.auth.signInWithPassword({email,password});
+            if(error){showToast('Owner sign-in failed. Check your credentials.','error');return;}
+            const {data:adminRow,error:adminError}=await db.from('admin_users').select('user_id').eq('user_id',data.user.id).maybeSingle();
+            if(adminError || !adminRow){await db.auth.signOut();showToast('This account is not authorized as a store admin.','error');return;}
+            ownerSession=data.session;isOwnerAdmin=true;closeOwnerLogin();
+            const {count}=await db.from('products').select('id',{count:'exact',head:true});
+            if(!count) await saveProductsToStorage();
+            showToast('Owner signed in.');
+            switchView('admin');
+            loadAdminOrders();
+        }
+
+        async function logoutOwner() {
+            if(db) await db.auth.signOut();
+            ownerSession=null;isOwnerAdmin=false;switchView('storefront');showToast('Signed out.');
+        }
+
+        async function switchView(view) {
+            if (view === 'admin' && supabaseReady && !isOwnerAdmin) {
+                const loginModal = document.getElementById('owner-login-modal');
+                loginModal.classList.remove('hidden'); loginModal.classList.add('flex');
+                document.getElementById('owner-email').focus();
+                return;
+            }
+            if (view === 'admin' && !supabaseReady) {
+                showToast('Configure Supabase first to enable protected admin access.','error');
+                return;
+            }
+            currentView = view;
+            const storeEl = document.getElementById('view-storefront');
+            const adminEl = document.getElementById('view-admin');
+            const btnStore = document.getElementById('btn-view-store');
+            const btnAdmin = document.getElementById('btn-view-admin');
+            const cartHeaderBtn = document.getElementById('cart-header-btn');
+
+            if (view === 'storefront') {
+                storeEl.classList.remove('hidden');
+                adminEl.classList.add('hidden');
+                cartHeaderBtn.classList.remove('hidden');
+
+                btnStore.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-amber-500 text-slate-950 shadow';
+                btnAdmin.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white';
+                renderCategoryTabs();
+                renderStorefront();
+            } else {
+                storeEl.classList.add('hidden');
+                adminEl.classList.remove('hidden');
+                cartHeaderBtn.classList.add('hidden');
+
+                btnAdmin.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-amber-500 text-slate-950 shadow';
+                btnStore.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white';
+                renderAdminTable();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function safeProductImage(url) {
+            const value = String(url || '').trim();
+            return /^https:\/\//i.test(value) ? value : '';
+        }
+
+        // --- 5. STOREFRONT RENDERING ---
+        function renderCategoryTabs() {
+            const categories = ['All', 'Plumbing', 'Cement & Aggregates', 'Roofing & Timber', 'Steel & Reinforcement', 'Paint & Finishes', 'Tools & Electrical'];
+            const container = document.getElementById('category-tabs');
+
+            container.innerHTML = categories.map(cat => {
+                const isActive = activeCategory === cat;
+                const activeClasses = isActive
+                    ? 'bg-slate-900 text-white shadow-sm'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+                return `
+                    <button onclick="selectCategory('${cat}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${activeClasses}">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(category) {
+            activeCategory = category;
+            document.getElementById('active-category-title').textContent = category === 'All' ? 'All Materials' : category;
+            renderCategoryTabs();
+            renderStorefront();
+        }
+
+        function renderStorefront() {
+            const query = document.getElementById('store-search').value.toLowerCase().trim();
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('store-empty-state');
+            const countLabel = document.getElementById('product-count-label');
+
+            const filtered = products.filter(p => {
+                const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+                const matchesQuery = !query ||
+                    p.name.toLowerCase().includes(query) ||
+                    p.category.toLowerCase().includes(query) ||
+                    p.unit.toLowerCase().includes(query) ||
+                    (p.desc && p.desc.toLowerCase().includes(query)) || (p.imageUrl && p.imageUrl.toLowerCase().includes(query));
+                return matchesCat && matchesQuery;
+            });
+
+            countLabel.textContent = `Showing ${filtered.length} product${filtered.length === 1 ? '' : 's'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const visual = getCategoryVisual(product.category);
+                const isOutOfStock = product.status === 'Out of Stock';
+                const inCartItem = cart.find(item => item.id === product.id);
+
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden group">
+                        <div>
+                            <!-- Visual Header Area -->
+                            <div class="h-40 bg-gradient-to-br ${visual.bg} p-4 flex flex-col justify-between relative border-b border-slate-100 ${safeProductImage(product.imageUrl) ? 'bg-white' : ''}" ${safeProductImage(product.imageUrl) ? `style="background-image:linear-gradient(180deg,rgba(15,23,42,.04),rgba(15,23,42,.18)),url('${escapeHTML(safeProductImage(product.imageUrl))}');background-size:cover;background-position:center"` : ''}>
+                                <div class="flex items-center justify-between gap-2">
+                                    ${product.featured ? '<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-950 shadow">Featured</span>' : '<span></span>'}
+                                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${visual.badge}">
+                                        ${product.category}
+                                    </span>
+                                    ${getStatusBadge(product.status)}
+                                </div>
+                                <div class="flex items-center justify-between mt-2">
+                                    <div class="w-12 h-12 rounded-xl bg-white shadow-xs flex items-center justify-center ${visual.text} text-2xl group-hover:scale-105 transition-transform">
+                                        <i class="fa-solid ${visual.icon}"></i>
+                                    </div>
+                                    <span class="text-xs font-semibold text-slate-600 bg-white/80 backdrop-blur px-2.5 py-1 rounded-lg border border-slate-200/60">
+                                        ${product.unit}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Product Info -->
+                            <div class="p-4">
+                                <h4 class="font-bold text-slate-900 text-base leading-snug group-hover:text-amber-600 transition">
+                                    ${escapeHTML(product.name)}
+                                </h4>
+                                <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+                                    ${escapeHTML(product.desc || 'Quality construction & plumbing material sourced on request.')}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Price & Action Footer -->
+                        <div class="p-4 pt-0 mt-auto">
+                            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Unit Price</span>
+                                    <span class="text-xl font-extrabold text-slate-900">$${Number(product.price).toFixed(2)}</span>
+                                </div>
+
+                                ${isOutOfStock ? `
+                                    <button disabled class="px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-400 font-semibold text-xs cursor-not-allowed">
+                                        Unavailable
+                                    </button>
+                                ` : `
+                                    <button onclick="addToCart('${product.id}')" class="px-4 py-2.5 rounded-xl ${inCartItem ? 'bg-slate-900 text-amber-400' : 'bg-amber-500 hover:bg-amber-400 text-slate-950'} font-bold text-xs transition shadow-xs flex items-center gap-1.5">
+                                        <i class="fa-solid ${inCartItem ? 'fa-check' : 'fa-cart-plus'}"></i>
+                                        <span>${inCartItem ? `In List (${inCartItem.qty})` : 'Add to Order'}</span>
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- 6. CART / QUOTE MANAGEMENT & WHATSAPP INTEGRATION ---
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: product.id, qty: 1 });
+            }
+
+            saveCartToStorage();
+            updateCartUI();
+            renderStorefront();
+            showToast(`Added "${product.name}" to your order list`);
+        }
+
+        function updateCartQty(productId, delta) {
+            const idx = cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+
+            saveCartToStorage();
+            updateCartUI();
+            renderStorefront();
+        }
+
+        function clearCart() {
+            cart = [];
+            saveCartToStorage();
+            updateCartUI();
+            renderStorefront();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-amount');
+            const footerEl = document.getElementById('cart-footer');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalItems;
+
+            if (cart.length === 0) {
+                footerEl.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800">Your Order List is Empty</h4>
+                        <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto">
+                            Add plumbing or building materials from the storefront to generate an instant WhatsApp order for Freddie.
+                        </p>
+                        <button onclick="toggleCartDrawer(false)" class="mt-4 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
+                            Browse Catalog
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footerEl.classList.remove('hidden');
+            let grandTotal = 0;
+
+            container.innerHTML = cart.map(item => {
+                const product = products.find(p => p.id === item.id);
+                if (!product) return '';
+                const subtotal = product.price * item.qty;
+                grandTotal += subtotal;
+
+                return `
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <h5 class="font-bold text-sm text-slate-900 truncate">${escapeHTML(product.name)}</h5>
+                            <p class="text-xs text-slate-500">${escapeHTML(product.unit)} &bull; $${Number(product.price).toFixed(2)} each</p>
+                            <p class="text-xs font-extrabold text-amber-600 mt-1">Subtotal: $${subtotal.toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg p-1">
+                            <button onclick="updateCartQty('${product.id}', -1)" class="w-7 h-7 rounded-md hover:bg-slate-100 text-slate-700 font-bold flex items-center justify-center">
+                                <i class="fa-solid fa-minus text-xs"></i>
+                            </button>
+                            <span class="w-7 text-center text-xs font-extrabold text-slate-900">${item.qty}</span>
+                            <button onclick="updateCartQty('${product.id}', 1)" class="w-7 h-7 rounded-md hover:bg-slate-100 text-slate-700 font-bold flex items-center justify-center">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = `$${grandTotal.toFixed(2)}`;
+        }
+
+        function toggleCartDrawer(open) {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function buildWhatsAppOrderMessage() {
+            const custName = document.getElementById('cust-name').value.trim() || 'Customer';
+            const custLocation = document.getElementById('cust-location').value.trim() || 'Not specified';
+            const custNotes = document.getElementById('cust-notes').value.trim();
+
+            let total = 0;
+            const lines = cart.map((item, idx) => {
+                const p = products.find(prod => prod.id === item.id);
+                if (!p) return '';
+                const sub = p.price * item.qty;
+                total += sub;
+                return `${idx + 1}. *${p.name}* (${p.unit})\n   Qty: ${item.qty} x $${Number(p.price).toFixed(2)} = *$${sub.toFixed(2)}*`;
+            }).filter(Boolean);
+
+            let message = `*NEW ORDER REQUEST - ZIMUKUNDI ONLINE HARDWARE*\n`;
+            message += `_(Zimukundi Construction Projects PBC)_\n\n`;
+            message += `*Customer:* ${custName}\n`;
+            message += `*Delivery Site:* ${custLocation}\n`;
+            if (custNotes) message += `*Notes:* ${custNotes}\n`;
+            message += `\n*ORDER ITEMS:*\n${lines.join('\n')}\n\n`;
+            message += `*ESTIMATED TOTAL: $${total.toFixed(2)} USD*\n`;
+            message += `_Please confirm stock sourcing & delivery schedule._`;
+
+            return message;
+        }
+
+        async function sendWhatsAppOrder() {
+            if (cart.length === 0) return;
+
+            const nameInput = document.getElementById('cust-name');
+            const locInput = document.getElementById('cust-location');
+
+            if (!nameInput.value.trim()) {
+                nameInput.focus();
+                showToast('Please enter your name before sending order', 'error');
+                return;
+            }
+            if (!locInput.value.trim()) {
+                locInput.focus();
+                showToast('Please enter your delivery site/area', 'error');
+                return;
+            }
+
+            let orderReference = '';
+            if (supabaseReady) {
+                const customerName = nameInput.value.trim();
+                const deliveryArea = locInput.value.trim();
+                const customerNotes = document.getElementById('cust-notes').value.trim();
+                const items = cart.map(item => ({product_id:item.id,quantity:item.qty}));
+                const { data: orderData, error: orderError } = await db.rpc('place_order', {
+                    p_customer_name: customerName, p_delivery_area: deliveryArea,
+                    p_notes: customerNotes, p_items: items
+                });
+                if (orderError) { console.error(orderError); showToast('Order could not be saved online: '+orderError.message,'error'); return; }
+                orderReference = orderData || '';
+            }
+            const text = buildWhatsAppOrderMessage() + (orderReference ? `\n\n*Online order reference:* ${orderReference}` : '');
+            const encoded = encodeURIComponent(text);
+            // Freddie Chikwanha: 0776555375 -> +263776555375
+            const waUrl = `https://wa.me/263776555375?text=${encoded}`;
+            window.open(waUrl, '_blank', 'noopener');
+        }
+
+        function copyOrderToClipboard() {
+            if (cart.length === 0) return;
+            const text = buildWhatsAppOrderMessage();
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Order summary copied to clipboard!');
+        }
+
+        async function loadAdminOrders() {
+            const host = document.getElementById('admin-orders-list');
+            if (!supabaseReady || !isOwnerAdmin) { host.textContent = 'Secure online order management requires the owner to sign in and connect the database.'; return; }
+            host.innerHTML = '<p class="text-slate-500">Loading orders…</p>';
+            const { data, error } = await db.from('orders').select('id,order_number,customer_name,delivery_area,notes,items,total,status,created_at').order('created_at',{ascending:false}).limit(50);
+            if (error) { host.innerHTML = `<p class="text-red-600">Could not load orders: ${escapeHTML(error.message)}</p>`; return; }
+            if (!data || !data.length) { host.innerHTML = '<p class="text-slate-500">No customer orders yet.</p>'; return; }
+            host.innerHTML = data.map(order => `<article class="border border-slate-200 rounded-xl p-4 mb-3">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3"><div><p class="font-extrabold text-slate-900">${escapeHTML(order.order_number || 'Order')}</p><p class="text-xs text-slate-500 mt-1">${escapeHTML(order.customer_name)} · ${escapeHTML(order.delivery_area)} · ${new Date(order.created_at).toLocaleString()}</p></div>
+                <div class="flex items-center gap-2"><strong class="text-slate-900">$${Number(order.total||0).toFixed(2)}</strong><select aria-label="Order status" onchange="updateAdminOrderStatus('${order.id}',this.value)" class="border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-semibold">${['New','Confirmed','Fulfilled','Cancelled'].map(st=>`<option ${order.status===st?'selected':''}>${st}</option>`).join('')}</select></div></div>
+                <div class="mt-3 text-xs text-slate-600">${(order.items||[]).map(item=>`${escapeHTML(item.name||'Item')} × ${Number(item.quantity||0)} — $${Number(item.line_total||0).toFixed(2)}`).join('<br>')}</div>
+                ${order.notes?`<p class="mt-2 text-xs text-slate-500">Notes: ${escapeHTML(order.notes)}</p>`:''}</article>`).join('');
+        }
+
+        async function updateAdminOrderStatus(orderId, status) {
+            if (!['New','Confirmed','Fulfilled','Cancelled'].includes(status)) return;
+            const { error } = await db.from('orders').update({status}).eq('id',orderId);
+            if (error) { showToast('Could not update order status: '+error.message,'error'); return; }
+            showToast('Order status updated to '+status+'.');
+        }
+
+        // --- 7. OWNER ADMIN & MONITORING LOGIC ---
+        function updateAdminStats() {
+            const total = products.length;
+            const plumbing = products.filter(p => p.category === 'Plumbing').length;
+            const construction = total - plumbing;
+            const avgPrice = total > 0
+                ? products.reduce((sum, p) => sum + Number(p.price), 0) / total
+                : 0;
+
+            document.getElementById('stat-total-products').textContent = total;
+            document.getElementById('stat-plumbing-count').textContent = plumbing;
+            document.getElementById('stat-construction-count').textContent = construction;
+            document.getElementById('stat-avg-price').textContent = `$${avgPrice.toFixed(2)}`;
+        }
+
+        function renderAdminTable() {
+            updateAdminStats();
+            const tbody = document.getElementById('admin-table-body');
+            const query = (document.getElementById('admin-search')?.value || '').toLowerCase().trim();
+
+            const filtered = [...products].sort((a,b) => Number(!!b.featured)-Number(!!a.featured)).filter(p =>
+                !query ||
+                p.name.toLowerCase().includes(query) ||
+                p.category.toLowerCase().includes(query) ||
+                p.unit.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-10 text-center text-slate-500 text-sm">
+                            No products match your filter. Click <strong>"Add New Product"</strong> to list items.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(product => {
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3.5 px-5">
+                            <div class="font-bold text-slate-900">${escapeHTML(product.name)}</div>
+                            <div class="text-xs text-slate-500">${escapeHTML(product.unit)}</div>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
+                                ${escapeHTML(product.category)}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-slate-400 font-bold">$</span>
+                                <input type="number" step="0.01" min="0.10" id="inline-price-${product.id}" value="${Number(product.price).toFixed(2)}" class="w-24 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <button onclick="saveInlinePrice('${product.id}')" title="Save New Price" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                                    Save
+                                </button>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <button onclick="cycleProductStatus('${product.id}')" title="Click to toggle status" class="cursor-pointer hover:opacity-80 transition">
+                                ${getStatusBadge(product.status)}
+                            </button>
+                        </td>
+                        <td class="py-3.5 px-5 text-right whitespace-nowrap">
+                            <button onclick="openProductModal('${product.id}')" title="Edit Full Details" class="p-2 rounded-lg text-slate-600 hover:bg-slate-200/70 transition mr-1">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button onclick="confirmDeleteProduct('${product.id}')" title="Remove Product" class="p-2 rounded-lg text-red-600 hover:bg-red-50 transition">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function saveInlinePrice(productId) {
+            const input = document.getElementById(`inline-price-${productId}`);
+            const newPrice = parseFloat(input.value);
+
+            if (isNaN(newPrice) || newPrice <= 0) {
+                showToast('Please enter a valid USD price greater than 0', 'error');
+                return;
+            }
+
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                product.price = newPrice;
+                saveProductsToStorage();
+                updateAdminStats();
+                updateCartUI();
+                showToast(`Price updated for "${product.name}" to $${newPrice.toFixed(2)}. Publishing to the online catalog…`);
+            }
+        }
+
+        function cycleProductStatus(productId) {
+            const statuses = ['Available on Request', 'Ready for Dispatch', 'Out of Stock'];
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const nextIdx = (statuses.indexOf(product.status) + 1) % statuses.length;
+            product.status = statuses[nextIdx];
+            saveProductsToStorage();
+            renderAdminTable();
+            showToast(`Status changed to "${product.status}"`);
+        }
+
+        // --- 8. ADD / EDIT MODAL CONTROLS ---
+        function openProductModal(productId = null) {
+            const modal = document.getElementById('product-modal');
+            const titleEl = document.getElementById('modal-title');
+            const form = document.getElementById('product-form');
+
+            form.reset();
+            document.getElementById('edit-product-id').value = '';
+
+            if (productId) {
+                const product = products.find(p => p.id === productId);
+                if (product) {
+                    titleEl.innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-400"></i> Edit Product Details`;
+                    document.getElementById('edit-product-id').value = product.id;
+                    document.getElementById('prod-name').value = product.name;
+                    document.getElementById('prod-category').value = product.category;
+                    document.getElementById('prod-unit').value = product.unit;
+                    document.getElementById('prod-price').value = Number(product.price).toFixed(2);
+                    document.getElementById('prod-status').value = product.status;
+                    document.getElementById('prod-desc').value = product.desc || '';
+                    document.getElementById('prod-image-url').value = product.imageUrl || '';
+                    document.getElementById('prod-featured').checked = !!product.featured;
+                }
+            } else {
+                titleEl.innerHTML = `<i class="fa-solid fa-plus text-amber-400"></i> Add New Product`;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveProductForm(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('edit-product-id').value;
+            const name = document.getElementById('prod-name').value.trim();
+            const category = document.getElementById('prod-category').value;
+            const unit = document.getElementById('prod-unit').value.trim();
+            const price = parseFloat(document.getElementById('prod-price').value);
+            const status = document.getElementById('prod-status').value;
+            const desc = document.getElementById('prod-desc').value.trim();
+            const imageUrl = safeProductImage(document.getElementById('prod-image-url').value);
+            const featured = document.getElementById('prod-featured').checked;
+
+            if (!name || !unit || isNaN(price) || price <= 0) {
+                showToast('Please fill in all required fields properly', 'error');
+                return;
+            }
+
+            if (id) {
+                // Update existing
+                const index = products.findIndex(p => p.id === id);
+                if (index !== -1) {
+                    products[index] = { ...products[index], name, category, unit, price, status, desc, imageUrl, featured };
+                    showToast(`Updated "${name}" successfully!`);
+                }
+            } else {
+                // Add new to top of catalog
+                const newProduct = {
+                    id: 'prod-' + Date.now(),
+                    name,
+                    category,
+                    unit,
+                    price,
+                    status,
+                    desc,
+                    imageUrl,
+                    featured
+                };
+                products.unshift(newProduct);
+                showToast(`Added "${name}" to Zimukundi Online Hardware!`);
+            }
+
+            saveProductsToStorage();
+            closeProductModal();
+            renderAdminTable();
+            renderStorefront();
+            updateCartUI();
+        }
+
+        // --- 9. CONFIRMATION MODAL & DELETION ---
+        let pendingConfirmCallback = null;
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            pendingConfirmCallback = onConfirm;
+
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.getElementById('confirm-yes-btn').onclick = () => {
+                if (pendingConfirmCallback) pendingConfirmCallback();
+                closeConfirmModal();
+            };
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingConfirmCallback = null;
+        }
+
+        function confirmDeleteProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            openConfirmModal(
+                'Remove Product?',
+                `Are you sure you want to remove "${product.name}" from your online hardware catalog?`,
+                () => {
+                    products = products.filter(p => p.id !== productId);
+                    cart = cart.filter(item => item.id !== productId);
+                    saveProductsToStorage();
+                    saveCartToStorage();
+                    renderAdminTable();
+                    renderStorefront();
+                    updateCartUI();
+                    showToast(`Removed "${product.name}" from catalog`);
+                }
+            );
+        }
+
+        function confirmResetCatalog() {
+            openConfirmModal(
+                'Reset Default Catalog?',
+                'This will restore the original starter list of plumbing and construction products.',
+                () => {
+                    products = DEFAULT_PRODUCTS.map(item => ({ ...item }));
+                    saveProductsToStorage();
+                    renderAdminTable();
+                    renderStorefront();
+                    updateCartUI();
+                    showToast('Catalog restored to default items');
+                }
+            );
+        }
+
+        // --- 10. UTILITIES (TOAST & XSS ESCAPING) ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const isError = type === 'error';
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl text-xs font-bold text-white transition-all duration-300 transform translate-y-2 opacity-0 ${
+                isError ? 'bg-red-600' : 'bg-slate-900 border border-slate-700'
+            }`;
+
+            toast.innerHTML = `
+                <i class="fa-solid ${isError ? 'fa-circle-exclamation text-white' : 'fa-circle-check text-amber-400'} text-sm"></i>
+                <span>${escapeHTML(message)}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Boot up on load
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
